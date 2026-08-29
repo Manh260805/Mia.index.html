@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>白巧的竹林小屋与小新日常</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <div class="light-shadow-overlay"></div>
+
+        <aside id="sidebar" class="sidebar collapsed">
+            <div class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <div class="sidebar-header">
+                <div class="shin-avatar">🎎</div>
+                <span class="nav-text brand-title">竹林小屋</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-page="page1"><i class="fa-solid fa-house"></i><span class="nav-text">日茶夜读</span></li>
+                    <li class="nav-item" data-page="page2"><i class="fa-solid fa-mug-hot"></i><span class="nav-text">日常续命</span></li>
+                    <li class="nav-item" data-page="page3"><i class="fa-solid fa-person-running"></i><span class="nav-text">美力觉醒</span></li>
+                    <li class="nav-item" data-page="page4"><i class="fa-solid fa-a"></i><span class="nav-text">英语学堂</span></li>
+                    <li class="nav-item" data-page="page5"><i class="fa-solid fa-language"></i><span class="nav-text">韩语学堂</span></li>
+                    <li class="nav-item" data-page="page6"><i class="fa-solid fa-comments"></i><span class="nav-text">情商言值</span></li>
+                    <li class="nav-item" data-page="page7"><i class="fa-solid fa-wand-magic-sparkles"></i><span class="nav-text">变美图鉴</span></li>
+                    <li class="nav-item" data-page="page8"><i class="fa-solid fa-wallet"></i><span class="nav-text">小金库</span></li>
+                    <li class="nav-item" data-page="page9"><i class="fa-solid fa-lightbulb"></i><span class="nav-text">灵光一闪</span></li>
+                    <li class="nav-item" data-page="page10"><i class="fa-solid fa-calendar-check"></i><span class="nav-text">教学管理</span></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section id="page1" class="page-view active">
+                <div class="card welcome-card">
+                    <h2>Hi，你好白巧！</h2>
+                    <p class="subtitle">今天还没成为富婆吗？ 💰 <br><small>（没关系，动感超人正在为你打工呢！）</small></p>
+                </div>
+
+                <div class="card calendar-card">
+                    <div class="date-header" id="p1DateDisplay">2026年8月29日 | 农历七月十七</div>
+                    <div class="quote-box">
+                        <p class="q-zh" id="quoteZh">“平凡的一天，也是在努力闪闪发光的一天呀。”</p>
+                        <p class="q-en" id="quoteEn">"Even an ordinary day is a day shining with effort."</p>
+                        <p class="q-kr" id="quoteKr">"평범한 하루도 노력으로 반짝이는 하루예요."</p>
+                    </div>
+                </div>
+
+                <div class="card dice-card">
+                    <div class="dice-header">
+                        <span>古风签文 / 巧克比盒</span>
+                        <button class="btn-sm" id="btnToggleDiceStyle">切换样式</button>
+                    </div>
+                    <div id="diceBox" class="dice-body style-qian">
+                        <p id="diceResult">点击摇一摇，解密今日运势 ✨</p>
+                        <button class="btn-primary" id="btnDrawDice">抽取今日签文</button>
+                    </div>
+                </div>
+
+                <div class="card flower-card">
+                    <h3>🌸 朵朵小红花储满罐</h3>
+                    <div class="boba-jar-container">
+                        <div class="boba-jar">
+                            <span id="flowerCountDisplay">0</span> / 15 朵
+                        </div>
+                        <div class="shin-dance-icon">🕺</div>
+                    </div>
+                    <button class="btn-accent" id="btnRedeemBoba">兑换免费奶茶券 🧋</button>
+                </div>
+            </section>
+
+            <section id="page2" class="page-view">
+                <div class="card">
+                    <h3>🥤 喝水打卡 (目标: <span id="waterTargetVal">1500</span>ml)</h3>
+                    <div class="water-progress-bar">
+                        <div id="waterFill" class="water-fill" style="width: 0%;">
+                            <span class="duck-swimmer">🦆</span>
+                        </div>
+                    </div>
+                    <p class="status-text">今日已喝: <span id="waterCurrentVal">0</span> ml | 剩余: <span id="waterRemainVal">1500</span> ml</p>
+                    <div class="water-buttons">
+                        <button class="btn-cup" data-amount="200">🥛 小小白杯<br>200ml</button>
+                        <button class="btn-cup" data-amount="300">☕ 美式咖啡<br>300ml</button>
+                        <button class="btn-cup" data-amount="500">🪣 动感吨吨桶<br>500ml</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🥗 饮食热量记录</h3>
+                    <div class="calorie-header">
+                        <span>今日摄入: <b id="totalCalorieDisplay">0</b> kcal</span>
+                        <button class="btn-sm" id="btnCameraCam"><i class="fa-solid fa-camera"></i> 拍照识别</button>
+                    </div>
+                    <div class="inline-form">
+                        <input type="text" id="foodNameInput" placeholder="食物名称">
+                        <input type="number" id="foodCalInput" placeholder="千卡">
+                        <select id="mealTypeSelect">
+                            <option value="早餐">早餐</option>
+                            <option value="午餐">午餐</option>
+                            <option value="晚餐">晚餐</option>
+                            <option value="加餐">加餐</option>
+                        </select>
+                        <button class="btn-primary" id="btnAddFood">添加</button>
+                    </div>
+                    <div id="shiroWarning" class="alert-box hidden">
+                        🐶 小白捂脸：“主子，再吃小白就要拉不动你了哦~”
+                    </div>
+                    <ul id="foodList" class="item-list"></ul>
+                </div>
+
+                <div class="card">
+                    <h3>✅ 待办清单</h3>
+                    <div class="inline-form">
+                        <input type="text" id="todoInput" placeholder="新增自定义待办...">
+                        <button class="btn-primary" id="btnAddTodo">新增</button>
+                    </div>
+                    <ul id="todoList" class="item-list"></ul>
+                </div>
+            </section>
+
+            <section id="page3" class="page-view">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-target="fitTab1">🍑 臀腿</button>
+                    <button class="tab-btn" data-target="fitTab2">💪 肩背</button>
+                    <button class="tab-btn" data-target="fitTab3">🧘 腰腹</button>
+                </div>
+
+                <div id="fitTab1" class="tab-content active">
+                    <div class="card video-card">
+                        <h4>Eleni Fit - 30分钟全身燃脂</h4>
+                        <span class="tag">热身/无跳跃</span>
+                        <a href="https://www.bilibili.com/video/BV1bgqmBrEhZ/" target="_blank" class="btn-link"><i class="fa-brands fa-bilibili"></i> B站跳转跟练</a>
+                    </div>
+                    <div class="card">
+                        <h4>腿部专项训练（外购课程）</h4>
+                        <p>用户付费专属课时打卡</p>
+                        <button class="btn-sm btn-checkin" onclick="addFlower()">完成打卡 +🌸</button>
+                    </div>
+                    <div class="card counter-card">
+                        <h4>足弓芭蕾蹲 300个</h4>
+                        <div class="counter-display"><span id="squatCount">0</span> / 300</div>
+                        <div class="btn-group">
+                            <button class="btn-primary" id="btnSquatPlus">+1</button>
+                            <button class="btn-primary" id="btnSquatPlus10">+10</button>
+                            <button class="btn-sm" id="btnSquatReset">重置</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fitTab2" class="tab-content">
+                    <div class="card video-card">
+                        <h4>瘦胳膊跟练 (UP: _可可可可乐)</h4>
+                        <a href="https://www.bilibili.com/video/BV1dE411g7Lf/" target="_blank" class="btn-link"><i class="fa-brands fa-bilibili"></i> 打开视频</a>
+                    </div>
+                    <div class="card video-card">
+                        <h4>美丽芭蕾天鹅臂 (15分钟)</h4>
+                        <a href="https://www.bilibili.com/list/ml3182013783" target="_blank" class="btn-link"><i class="fa-brands fa-bilibili"></i> 打开视频</a>
+                    </div>
+                    <div class="card video-card">
+                        <h4>欧阳春晓 30分钟Barre上肢雕刻</h4>
+                        <a href="https://www.bilibili.com/video/BV1QRPazZECe/" target="_blank" class="btn-link"><i class="fa-brands fa-bilibili"></i> 打开视频</a>
+                    </div>
+                    <div class="card video-card">
+                        <h4>体态大师 - 8分钟直角肩</h4>
+                        <a href="https://www.bilibili.com/video/BV1sE421L7jn/" target="_blank" class="btn-link"><i class="fa-brands fa-bilibili"></i> 打开视频</a>
+                    </div>
+                </div>
+
+                <div id="fitTab3" class="tab-content">
+                    <div class="card video-card">
+                        <h4>帕梅拉有氧 3000步组合</h4>
+                        <a href="https://www.bilibili.com/video/BV1oTRuYHenf/" target="_blank" class="btn-link"><i class="fa-brands fa-bilibili"></i> 打开视频</a>
+                    </div>
+                    <div class="card video-card">
+                        <h4>欧阳春晓 20分钟开胯松髋</h4>
+                        <a href="https://www.bilibili.com/video/BV1Qb4y1q7bU/" target="_blank" class="btn-link"><i class="fa-brands fa-bilibili"></i> 打开视频</a>
+                    </div>
+                    <div class="card video-card">
+                        <h4>普拉提提虚腹瘦肚 (20分钟)</h4>
+                        <a href="https://www.bilibili.com/video/BV1pQ4y1q7C3/" target="_blank" class="btn-link"><i class="fa-brands fa-bilibili"></i> 打开视频</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page4" class="page-view">
+                <div class="card stats-card">
+                    <div>坚持天数: <b id="enDays">1</b> 天</div>
+                    <div>累计词汇: <b id="enWordTotal">30</b> 个</div>
+                </div>
+                
+                <div class="card flashcard-container">
+                    <div class="flashcard" id="enCard">
+                        <div class="card-front">
+                            <span class="star-icon" id="starIcon">⭐</span>
+                            <h2 id="cardEnWord">Resilient</h2>
+                            <p class="phonetic" id="cardPhonetic">/rɪˈzɪliənt/</p>
+                            <button class="btn-audio"><i class="fa-solid fa-volume-high"></i> 🔊 动感喇叭</button>
+                        </div>
+                        <div class="card-back">
+                            <p class="meaning" id="cardCnMeaning">adj. 有韧性的；能快速复原的</p>
+                            <p class="kr-meaning" id="cardKrMeaning">韩语: 회복력 있는</p>
+                            <p class="example" id="cardExample">"She is resilient enough to cope with stress."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-center-gap">
+                    <button class="btn-primary" id="btnFlipCard">翻转卡片</button>
+                    <button class="btn-accent" id="btnNextWord">下一个词</button>
+                </div>
+            </section>
+
+            <section id="page5" class="page-view">
+                <div class="card">
+                    <h3>📷 韩语学习拍立得打卡</h3>
+                    <div class="polaroid-frame">
+                        <div class="polaroid-photo" id="polaroidPreview">
+                            <span>点击上传学习笔记 / 成果</span>
+                        </div>
+                        <input type="file" id="krPhotoInput" accept="image/*" class="hidden-input">
+                        <div class="polaroid-tape">小白巧专享 🎀</div>
+                        <div class="polaroid-stamp">白巧印章</div>
+                    </div>
+                    <button class="btn-primary full-width" id="btnTriggerUpload">上传照片打卡 (+1🌸)</button>
+                </div>
+            </section>
+
+            <section id="page6" class="page-view">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-target="eqTab1">🗣️ 日常表达</button>
+                    <button class="tab-btn" data-target="eqTab2">💼 职场表达</button>
+                </div>
+
+                <div id="eqTab1" class="tab-content active">
+                    <div class="card eq-card">
+                        <div class="eq-title">🎒 优雅拒绝朋友的邀约</div>
+                        <p class="eq-desc">表达感谢 + 给出无法前往的原因 + 预留下次互动</p>
+                        <div class="eq-quote">“今天超想去！但我这手头有点急事处理，改天我请你喝奶茶补上！”</div>
+                        <button class="btn-sm btn-copy" onclick="copyText('今天超想去！但我这手头有点急事处理，改天我请你喝奶茶补上！')">复制话术</button>
+                    </div>
+                </div>
+
+                <div id="eqTab2" class="tab-content">
+                    <div class="card eq-card">
+                        <div class="eq-title">🎒 跨部门对接提醒进度</div>
+                        <p class="eq-desc">同步目标 + 确认节点 + 提供协助</p>
+                        <div class="eq-quote">“张老师您好，想和您确认下XX案子的进度，以便我们推进后续工作，如有需要我配合的随时沟通哦！”</div>
+                        <button class="btn-sm btn-copy" onclick="copyText('张老师您好，想和您确认下XX案子的进度，以便我们推进后续工作，如有需要我配合的随时沟通哦！')">复制话术</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page7" class="page-view">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-target="beautyTab1">💄 妆容教程</button>
+                    <button class="tab-btn" data-target="beautyTab2">👗 穿搭推荐</button>
+                </div>
+
+                <div id="beautyTab1" class="tab-content active">
+                    <div class="card">
+                        <h4>方圆脸通勤消肿妆</h4>
+                        <p>参考博主: @姜乘澜</p>
+                        <p class="sub-tip">重点: 强调眼部轮廓，修饰腮帮阴影</p>
+                    </div>
+                </div>
+
+                <div id="beautyTab2" class="tab-content">
+                    <div class="card">
+                        <h4>小个子155cm高腰比例穿搭</h4>
+                        <p>参考博主: @陈圆圆超可爱</p>
+                        <p class="sub-tip">重点: 短上衣 + 高腰阔腿裤，拉长腿部线条</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page8" class="page-view">
+                <div class="card stats-card">
+                    <div>本月预算: ￥<span id="budgetDisplay">3000</span></div>
+                    <div>本月支出: ￥<span id="expenseDisplay">0</span></div>
+                </div>
+
+                <div class="card">
+                    <h3>✍️ 记一笔</h3>
+                    <form id="ledgerForm">
+                        <div class="form-group">
+                            <input type="date" id="billDate" required>
+                            <select id="billPlatform">
+                                <option value="淘宝">淘宝</option>
+                                <option value="拼多多">拼多多</option>
+                                <option value="外卖">外卖</option>
+                                <option value="抖音">抖音</option>
+                                <option value="线下">线下</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="billAmount" placeholder="金额" required>
+                            <input type="text" id="billItem" placeholder="购买物品" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="billEmotion">
+                                <option value="必须买">🏷️ 必须买</option>
+                                <option value="快乐买">🏷️ 快乐买</option>
+                                <option value="踩雷了">🏷️ 踩雷了</option>
+                                <option value="冤枉钱">🏷️ 冤枉钱</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">提交账单</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>📜 今日消费清单</h3>
+                    <ul id="billList" class="item-list"></ul>
+                </div>
+            </section>
+
+            <section id="page9" class="page-view">
+                <div class="card xuan-paper">
+                    <h3>💡 灵感与随笔</h3>
+                    <textarea id="memoText" placeholder="写下今天的想法、灵光一闪..."></textarea>
+                    <button class="btn-primary" id="btnSaveMemo">保存笔记</button>
+                </div>
+                <div class="shiro-footer">
+                    <span>🐶 穿着汉服的小白正在脚边打瞌睡... zZZ</span>
+                </div>
+            </section>
+
+            <section id="page10" class="page-view">
+                <div class="card teacher-banner">
+                    <div class="teacher-icon">👨‍🏫</div>
+                    <div>
+                        <h3>夫子小新·教学告示牌</h3>
+                        <p class="subtitle">课时清晰，金币多多！</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dash-card">
+                        <span class="dash-label">本月预计总收入</span>
+                        <span class="dash-value">￥<span id="tEstIncome">0</span></span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dash-label">待结算金额</span>
+                        <span class="dash-value">￥<span id="tUnpaidIncome">0</span></span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dash-label">完成总课时</span>
+                        <span class="dash-value"><span id="tDoneHours">0</span> 节</span>
+                    </div>
+                </div>
+
+                <div class="card calendar-widget">
+                    <div class="cal-nav">
+                        <button class="btn-sm" id="btnCalPrev">&lt;</button>
+                        <span id="calMonthTitle">2026年 8月</span>
+                        <button class="btn-sm" id="btnCalNext">&gt;</button>
+                    </div>
+                    <div class="cal-grid" id="calGrid"></div>
+                </div>
+
+                <div class="card">
+                    <div class="flex-between">
+                        <h4>当日教学明细 (<span id="selectedDateTitle">未选择</span>)</h4>
+                        <button class="btn-sm btn-accent" id="btnOpenClassModal">+ 记一笔课时</button>
+                    </div>
+                    <ul id="classList" class="item-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="classModal" class="modal-overlay hidden">
+        <div class="modal-content card">
+            <h3>📖 登记新课时</h3>
+            <div class="form-group-vertical">
+                <label>学员姓名:</label>
+                <input type="text" id="mStudentName" placeholder="例如: 张同学">
+                <label>单价 (元/小时):</label>
+                <input type="number" id="mRate" value="150">
+                <label>时长 (小时):</label>
+                <input type="number" id="mHours" value="1.5" step="0.5">
+                <label>教学内容/作业:</label>
+                <textarea id="mContent" placeholder="《新实用汉语课本》第25课..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="btnSaveClass">保存并掉落小红花 🌸</button>
+                <button class="btn-sm" id="btnCloseClassModal">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
